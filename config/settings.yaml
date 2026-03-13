@@ -1,0 +1,40 @@
+# 大模型配置
+llm:
+  provider: "deepseek"
+  model_name: "deepseek-chat"
+  api_key: "refer to ./deepseek_chat_api_key.txt"
+  base_url: "https://api.deepseek.com"
+  temperature: {
+    "factor_agent": 0.9,
+    "evaluation_agent": 0.5
+  }
+  max_tokens: {
+    "factor_agent": 1024,
+    "evaluation_agent": 1024
+  }
+
+# 嵌入模型配置
+embedding:
+  # model_name: 'BAAI/bge-large-zh-v1.5'
+  model_name: '/Users/mac/Downloads/vscode/CSC/FactorAgent/model/bge-small-zh-v1.5'
+  device: 'cpu'  # 'cpu' or 'cuda'
+
+# 路径配置
+paths:
+  chroma_db: "/Users/mac/Downloads/vscode/CSC/FactorAgent/chroma_db"
+  expert_docs: "/Users/mac/Downloads/vscode/CSC/FactorAgent/data/expert_docs"
+  factor_edit_docs: "/Users/mac/Downloads/vscode/CSC/FactorAgent/data/factor_edit_docs"
+  stock_data: "/Users/mac/Downloads/vscode/CSC/FactorAgent/data/csi1000_2022_2024.parquet"
+  logs: "/Users/mac/Downloads/vscode/CSC/FactorAgent/logs"
+
+# 回测配置
+backtest:
+  ret_delay: 1 # 计算IC时，使用T+1的收益率
+
+# 挖掘策略配置
+strategy:
+  max_rounds: 10 # 最大迭代轮次
+  # 成功终止条件 (同时满足)
+  target_ic: 0.05
+  target_sharpe: 1.0
+  max_turnover: 0.5

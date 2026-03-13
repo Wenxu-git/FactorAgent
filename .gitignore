@@ -1,0 +1,14 @@
+# 忽略Python字节码缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+Scratchpad/*
+logs/*
+chroma_db/*
+data/*
+model/*
+
+deepseek_chat_api_key.txt
